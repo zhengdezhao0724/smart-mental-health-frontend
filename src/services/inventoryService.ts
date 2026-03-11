@@ -14,3 +14,7 @@ export const getInventoryList = (params: {
 }) => {
   return request.get('/api/inventory/list', { params });
 };
+
+export const getInventoryCount = () => {
+  return request.get('/api/inventory/count');
+};

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getInventoryList, getRecommendedInventories } from '../../services/inventoryService';
+import { getInventoryList, getRecommendedInventories, getInventoryCount } from '../../services/inventoryService';
 
 interface Inventory {
   id: number;
@@ -17,6 +17,13 @@ export default function SuperdesignInventory() {
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
+  const [totalCount, setTotalCount] = useState(0);
+  const [filters, setFilters] = useState({
+    schoolStage: '',
+    module: '',
+    type: '',
+    name: ''
+  });
 
   useEffect(() => {
     const fetchRecommended = async () => {
@@ -27,14 +34,23 @@ export default function SuperdesignInventory() {
         console.error('Failed to fetch recommended:', error);
       }
     };
+    const fetchCount = async () => {
+      try {
+        const res = await getInventoryCount();
+        setTotalCount(res.data);
+      } catch (error) {
+        console.error('Failed to fetch count:', error);
+      }
+    };
     fetchRecommended();
+    fetchCount();
   }, []);
 
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const res = await getInventoryList({ page, size: 6 });
+        const res = await getInventoryList({ page, size: 6, ...filters });
         setInventories(res.data.records);
         setTotal(res.data.total);
       } catch (error) {
@@ -44,7 +60,7 @@ export default function SuperdesignInventory() {
       }
     };
     fetchData();
-  }, [page]);
+  }, [page, filters]);
 
   const gradients = [
     'from-orange-400 via-orange-300 to-yellow-200',
@@ -94,12 +110,18 @@ export default function SuperdesignInventory() {
           <div className="flex items-center gap-3">
             <div className="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight">量表列表</h2>
-            <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full">{total} 个量表</span>
+            <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full">{totalCount} 个量表</span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔍</span>
-              <input type="text" placeholder="搜索量表名称、模块..." className="pl-12 pr-4 py-2.5 w-64 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm bg-white" />
+              <input
+                type="text"
+                placeholder="搜索量表名称、模块..."
+                value={filters.name}
+                onChange={(e) => setFilters({...filters, name: e.target.value})}
+                className="pl-12 pr-4 py-2.5 w-64 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm bg-white"
+              />
             </div>
             <div className="flex items-center bg-white rounded-xl border border-slate-200 p-1">
               <button className="px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white shadow-sm">全部</button>
@@ -115,20 +137,20 @@ export default function SuperdesignInventory() {
         <div className="flex flex-wrap gap-4 items-center bg-white p-4 rounded-2xl border border-slate-100">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2">适用学段:</span>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600">不限</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">幼儿园</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">小学</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">初中</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">高中</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">大学</button>
+            <button onClick={() => setFilters({...filters, schoolStage: ''})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.schoolStage === '' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>不限</button>
+            <button onClick={() => setFilters({...filters, schoolStage: '幼儿园'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.schoolStage === '幼儿园' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>幼儿园</button>
+            <button onClick={() => setFilters({...filters, schoolStage: '小学'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.schoolStage === '小学' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>小学</button>
+            <button onClick={() => setFilters({...filters, schoolStage: '初中'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.schoolStage === '初中' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>初中</button>
+            <button onClick={() => setFilters({...filters, schoolStage: '高中'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.schoolStage === '高中' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>高中</button>
+            <button onClick={() => setFilters({...filters, schoolStage: '大学'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.schoolStage === '大学' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>大学</button>
           </div>
           <div className="h-4 w-[1px] bg-slate-200 hidden md:block"></div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2">所属模块:</span>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600">不限</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">学业发展</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">情绪调节</button>
-            <button className="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 hover:bg-slate-100">人际交往</button>
+            <button onClick={() => setFilters({...filters, module: ''})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>不限</button>
+            <button onClick={() => setFilters({...filters, module: '学业发展'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '学业发展' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>学业发展</button>
+            <button onClick={() => setFilters({...filters, module: '情绪调节'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '情绪调节' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>情绪调节</button>
+            <button onClick={() => setFilters({...filters, module: '人际交往'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '人际交往' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>人际交往</button>
           </div>
         </div>
 
