@@ -140,9 +140,8 @@ export default function SuperdesignInventory() {
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2">所属模块:</span>
             <button onClick={() => setFilters({...filters, module: ''})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>不限</button>
-            <button onClick={() => setFilters({...filters, module: '学业发展'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '学业发展' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>学业发展</button>
-            <button onClick={() => setFilters({...filters, module: '情绪调节'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '情绪调节' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>情绪调节</button>
-            <button onClick={() => setFilters({...filters, module: '人际交往'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '人际交往' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>人际交往</button>
+            <button onClick={() => setFilters({...filters, module: '心理筛查'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '心理筛查' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>心理筛查</button>
+            <button onClick={() => setFilters({...filters, module: '探查关注'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '探查关注' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>探查关注</button>
           </div>
         </div>
 
