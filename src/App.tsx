@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Home from './pages/Home';
+import InventoryList from './pages/InventoryList';
+import Layout from './components/layout/Layout';
 import { useUserStore } from './store/userStore';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -13,8 +15,11 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
-        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+          <Route index element={<Navigate to="/home" />} />
+          <Route path="home" element={<Home />} />
+          <Route path="inventory" element={<InventoryList />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

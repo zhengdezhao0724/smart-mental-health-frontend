@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 export default function Home() {
-  const { user, logout } = useUserStore();
+  const { user } = useUserStore();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -13,13 +13,8 @@ export default function Home() {
     }
   }, [user, navigate]);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
-
   return (
-    <div className="min-h-screen bg-background p-8">
+    <div className="p-8">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -31,12 +26,6 @@ export default function Home() {
             <p className="text-gray-600">用户名: {user?.username}</p>
             <p className="text-gray-600">用户类型: {user?.userType}</p>
           </div>
-          <button
-            onClick={handleLogout}
-            className="mt-6 px-6 py-2 bg-secondary hover:bg-opacity-80 text-white rounded-lg transition"
-          >
-            退出登录
-          </button>
         </div>
       </motion.div>
     </div>
