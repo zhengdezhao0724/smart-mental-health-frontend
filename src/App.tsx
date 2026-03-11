@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Home from './pages/Home';
-import InventoryList from './pages/InventoryList';
+import SuperdesignInventory from './pages/InventoryList/SuperdesignInventory';
 import Layout from './components/layout/Layout';
 import { useUserStore } from './store/userStore';
 
@@ -18,7 +18,7 @@ function App() {
         <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           <Route index element={<Navigate to="/home" />} />
           <Route path="home" element={<Home />} />
-          <Route path="inventory" element={<InventoryList />} />
+          <Route path="inventory" element={<SuperdesignInventory />} />
         </Route>
       </Routes>
     </BrowserRouter>
