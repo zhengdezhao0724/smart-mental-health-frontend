@@ -81,9 +81,6 @@ export default function SuperdesignInventory() {
             </div>
             <p className="text-slate-500 text-sm ml-7">根据近期测评热度为您智能挑选的高频量表</p>
           </div>
-          <a href="#" className="text-indigo-600 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
-            查看更多 →
-          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
