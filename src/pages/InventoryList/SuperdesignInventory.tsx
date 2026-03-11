@@ -123,11 +123,6 @@ export default function SuperdesignInventory() {
                 className="pl-12 pr-4 py-2.5 w-64 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm bg-white"
               />
             </div>
-            <div className="flex items-center bg-white rounded-xl border border-slate-200 p-1">
-              <button className="px-4 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white shadow-sm">全部</button>
-              <button className="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-900">自评量表</button>
-              <button className="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-900">他评量表</button>
-            </div>
             <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-sm font-medium text-slate-600">
               <span>🔽</span><span>筛选</span>
             </button>
