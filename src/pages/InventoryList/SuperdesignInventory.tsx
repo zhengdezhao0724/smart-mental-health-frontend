@@ -58,8 +58,12 @@ export default function SuperdesignInventory() {
       <section className="space-y-6">
         <div className="flex items-end justify-between">
           <div className="space-y-1">
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">量表推荐</h2>
-            <p className="text-slate-500 text-sm">根据近期测评热度为您智能挑选的高频量表</p>
+            <div className="flex items-center gap-3">
+              <div className="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">量表推荐</h2>
+              <span className="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-semibold rounded-full">HOT</span>
+            </div>
+            <p className="text-slate-500 text-sm ml-7">根据近期测评热度为您智能挑选的高频量表</p>
           </div>
           <a href="#" className="text-indigo-600 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
             查看更多 →
@@ -87,7 +91,11 @@ export default function SuperdesignInventory() {
 
       <section className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">量表列表</h2>
+          <div className="flex items-center gap-3">
+            <div className="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">量表列表</h2>
+            <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full">{total} 个量表</span>
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔍</span>
