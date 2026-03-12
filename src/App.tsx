@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import SuperdesignInventory from './pages/InventoryList/SuperdesignInventory';
+import TaskManagement from './pages/TaskManagement/TaskManagement';
 import Layout from './components/layout/Layout';
 import { useUserStore } from './store/userStore';
 
@@ -19,6 +20,7 @@ function App() {
           <Route index element={<Navigate to="/home" />} />
           <Route path="home" element={<Home />} />
           <Route path="inventory" element={<SuperdesignInventory />} />
+          <Route path="tasks" element={<TaskManagement />} />
         </Route>
       </Routes>
     </BrowserRouter>

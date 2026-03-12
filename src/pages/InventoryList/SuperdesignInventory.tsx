@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { getInventoryList, getRecommendedInventories, getInventoryCount } from '../../services/inventoryService';
 
 interface Inventory {
@@ -12,6 +13,7 @@ interface Inventory {
 }
 
 export default function SuperdesignInventory() {
+  const navigate = useNavigate();
   const [recommended, setRecommended] = useState<Inventory[]>([]);
   const [inventories, setInventories] = useState<Inventory[]>([]);
   const [loading, setLoading] = useState(false);
@@ -24,6 +26,7 @@ export default function SuperdesignInventory() {
     type: '',
     name: ''
   });
+  const listSectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const fetchRecommended = async () => {
@@ -50,7 +53,7 @@ export default function SuperdesignInventory() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const res = await getInventoryList({ page, size: 6, ...filters });
+        const res = await getInventoryList({ page, size: 8, ...filters });
         setInventories(res.data.records);
         setTotal(res.data.total);
       } catch (error) {
@@ -61,6 +64,12 @@ export default function SuperdesignInventory() {
     };
     fetchData();
   }, [page, filters]);
+
+  useLayoutEffect(() => {
+    if (listSectionRef.current && !loading) {
+      listSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [page, loading]);
 
   const gradients = [
     'from-orange-400 via-orange-300 to-yellow-200',
@@ -94,7 +103,7 @@ export default function SuperdesignInventory() {
                 </div>
                 <h3 className="text-2xl font-bold leading-tight">{item.name}</h3>
               </div>
-              <button className={`relative z-10 bg-white ${textColors[idx]} px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 active:scale-95 transition-all shadow-lg`}>
+              <button onClick={() => navigate(`/tasks?inventoryId=${item.id}`)} className={`relative z-10 bg-white ${textColors[idx]} px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 active:scale-95 transition-all shadow-lg`}>
                 立即发布
               </button>
             </div>
@@ -102,7 +111,7 @@ export default function SuperdesignInventory() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section ref={listSectionRef} className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <div className="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
@@ -141,6 +150,7 @@ export default function SuperdesignInventory() {
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2">所属模块:</span>
             <button onClick={() => setFilters({...filters, module: ''})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>不限</button>
             <button onClick={() => setFilters({...filters, module: '心理筛查'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '心理筛查' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>心理筛查</button>
+            <button onClick={() => setFilters({...filters, module: '心理发展'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '心理发展' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>心理发展</button>
             <button onClick={() => setFilters({...filters, module: '探查关注'})} className={`px-3 py-1 rounded-full text-xs font-semibold ${filters.module === '探查关注' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500 hover:bg-slate-100'}`}>探查关注</button>
           </div>
         </div>
@@ -165,10 +175,9 @@ export default function SuperdesignInventory() {
                   <span className="px-2 py-1 bg-indigo-50 text-indigo-600 text-[10px] font-semibold rounded-md">{item.schoolStage}</span>
                   <span className="px-2 py-1 bg-amber-50 text-amber-600 text-[10px] font-semibold rounded-md">{item.module}</span>
                 </div>
-                <div className="flex items-center justify-between pt-4 border-t border-slate-50">
-                  <span className="text-xs text-slate-400">查看详情</span>
-                  <a href="#" className="text-xs font-bold text-slate-900 hover:text-indigo-600">→</a>
-                </div>
+                <button onClick={() => navigate(`/tasks?inventoryId=${item.id}`)} className="w-full mt-4 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-medium hover:bg-slate-800 transition-colors">
+                  立即发布
+                </button>
               </div>
             ))}
           </div>
@@ -177,8 +186,24 @@ export default function SuperdesignInventory() {
         <div className="flex items-center justify-center pt-10">
           <div className="flex items-center gap-2">
             <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-400 hover:border-indigo-500 hover:text-indigo-600 transition-all disabled:opacity-50">←</button>
-            <button className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm">{page}</button>
-            <button onClick={() => setPage(p => p + 1)} disabled={page * 6 >= total} className="w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-400 hover:border-indigo-500 hover:text-indigo-600 transition-all disabled:opacity-50">→</button>
+            {(() => {
+              const totalPages = Math.ceil(total / 8);
+              const pages = [];
+              if (totalPages <= 5) {
+                for (let i = 1; i <= totalPages; i++) pages.push(i);
+              } else {
+                for (let i = 1; i <= 4; i++) pages.push(i);
+                if (totalPages > 5) pages.push('...', totalPages);
+              }
+              return pages.map((p, idx) =>
+                p === '...' ? (
+                  <span key={idx} className="px-2 text-slate-400">...</span>
+                ) : (
+                  <button key={p} onClick={() => setPage(p as number)} className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm transition-all ${page === p ? 'bg-slate-900 text-white' : 'border border-slate-200 text-slate-600 hover:border-indigo-500 hover:text-indigo-600'}`}>{p}</button>
+                )
+              );
+            })()}
+            <button onClick={() => setPage(p => p + 1)} disabled={page * 8 >= total} className="w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-400 hover:border-indigo-500 hover:text-indigo-600 transition-all disabled:opacity-50">→</button>
           </div>
         </div>
       </section>

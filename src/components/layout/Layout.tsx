@@ -85,11 +85,6 @@ export default function Layout() {
               <span className="text-xl">🔔</span>
               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
             </button>
-            <div className="h-6 w-[1px] bg-slate-200"></div>
-            <button className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-slate-800 transition-all">
-              <span>➕</span>
-              <span>创建测评</span>
-            </button>
           </div>
         </header>
 

@@ -1,73 +1,86 @@
-# React + TypeScript + Vite
+# 智慧心育系统
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+心理健康评测管理平台，支持量表管理、任务管理等功能。
 
-Currently, two official plugins are available:
+## 代码仓库
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **前端**: https://github.com/zhengdezhao0724/smart-mental-health-frontend.git
+- **后端**: https://github.com/zhengdezhao0724/smart-mental-health-backend.git
 
-## React Compiler
+## 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 前端
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS
+- React Router v6
+- Zustand (状态管理)
+- Axios
 
-## Expanding the ESLint configuration
+### 后端
+- Spring Boot 2.7.18
+- MyBatis-Plus 3.5.5
+- PostgreSQL (Neon Cloud)
+- Spring Security + JWT
+- Lombok
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## AI 辅助工具
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Superpowers 技能
+- **brainstorming** - 需求分析和设计
+- **writing-plans** - 实施计划编写
+- **systematic-debugging** - 系统化调试
+- **test-driven-development** - 测试驱动开发
+- **verification-before-completion** - 完成前验证
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### MCP 工具
+- **Neon MCP** - PostgreSQL 数据库管理
+- **Superdesign MCP** - AI UI 设计生成
+- **Episodic Memory MCP** - 对话历史搜索
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 核心功能
+
+### 量表管理
+- 量表列表展示（卡片式）
+- 推荐量表
+- 筛选和搜索
+- 立即发布任务
+
+### 任务管理
+- 任务列表展示（卡片式）
+- 创建/编辑/删除任务
+- 任务筛选（层级、学年、学期）
+- 从量表快速创建任务
+
+## 快速开始
+
+### 前端
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 后端
+```bash
+mvn spring-boot:run
 ```
+
+## 数据库
+
+使用 Neon PostgreSQL 云数据库
+- 项目ID: `blue-cell-29056687`
+- 数据库: `neondb`
+
+## 开发文档
+
+详细设计文档位于 `docs/plans/` 目录：
+- `2026-03-12-task-management-design.md` - 任务管理设计
+- `2026-03-12-task-management.md` - 实施计划
+
+## 更新日志
+
+### 2026-03-12
+- ✅ 量表管理模块
+- ✅ 任务管理模块
+- ✅ 量表到任务快速创建
+- ✅ UI 优化和用户体验改进
